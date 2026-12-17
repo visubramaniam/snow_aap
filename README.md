@@ -41,6 +41,7 @@ Everything on the ServiceNow side is plain JavaScript and the REST API (`sn_ws.R
 | `servicenow/4_Alternative_BusinessRule_and_ScriptAction.js` | Reference copy of the Business Rule + Script Action pattern that file 8 builds | ServiceNow |
 | `aap/6_AAP_Survey_Spec.json` | 21-question survey for the AAP workflow template | AAP |
 | `aap/7_apply_survey.sh` | Applies that survey to the template through the AAP API | Any shell that reaches AAP |
+| `app_templates/aap_templates.py` | Backs up the AAP workflow and job templates to JSON, and restores them (see [app_templates/README.md](app_templates/README.md)) | Any machine that reaches AAP |
 | `icons/` | PNG icons for the catalog category (file 9 embeds the same images) | |
 
 > **Example values.** Hostnames, IP addresses, serial numbers and e-mail addresses in the scripts (`aap.example.com`, `esxi01.example.com`, `192.0.2.10`, `123456`, `storage-team@example.com`) are placeholders. Replace them with your own before you run anything (see [Values to change](#values-to-change)). No credentials are stored in this repository: AAP credentials live in AAP, and the ServiceNow service account password lives encrypted in a Basic Auth profile.
@@ -182,6 +183,18 @@ Do not run both the flow and the Business Rule: the change would launch twice.
 | `192.0.2.10` | survey JSON, files 5 and 8 | Storage management address |
 | `esxi01.example.com`, `DC1-ESXi-Cluster`, `VSP-Demo-DS`, `CL1-A`/`CL2-A` | survey JSON, files 5 and 8 | Your ESXi host, cluster, datastore, ports |
 | `storage-team@example.com` | survey JSON, files 5 and 8 | Notification address |
+
+## Back up and restore the AAP templates
+
+`app_templates/` holds a JSON backup of the workflow template and the job templates it runs, and a script to restore them by name into the same or another AAP:
+
+```bash
+cd app_templates
+AAP=https://aap.example.com AAP_USER=admin ./aap_templates.py export     # back up
+AAP=https://aap.example.com AAP_USER=admin ./aap_templates.py restore    # restore
+```
+
+Details in [app_templates/README.md](app_templates/README.md).
 
 ## Troubleshooting
 

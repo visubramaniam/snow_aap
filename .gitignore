@@ -1,2 +1,4 @@
 survey_backup_*.json
 .DS_Store
+app_templates/backup_before_restore_*/
+__pycache__/
