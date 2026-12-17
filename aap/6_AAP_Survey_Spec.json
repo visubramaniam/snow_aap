@@ -1,0 +1,237 @@
+{
+  "name": "Provision VSP storage to ESXi",
+  "description": "Answers come from the ServiceNow change request (Record Producer variables with the same names).",
+  "spec": [
+    {
+      "question_name": "Primary storage serial number",
+      "question_description": "",
+      "required": true,
+      "type": "integer",
+      "variable": "primary_storage_serial",
+      "min": 1,
+      "max": 999999,
+      "default": 123456,
+      "choices": ""
+    },
+    {
+      "question_name": "Storage serial number",
+      "question_description": "",
+      "required": true,
+      "type": "integer",
+      "variable": "storage_serial",
+      "min": 1,
+      "max": 999999,
+      "default": 123456,
+      "choices": ""
+    },
+    {
+      "question_name": "Storage management address (IP or FQDN)",
+      "question_description": "",
+      "required": true,
+      "type": "text",
+      "variable": "storage_address",
+      "min": 0,
+      "max": 1024,
+      "default": "192.0.2.10",
+      "choices": ""
+    },
+    {
+      "question_name": "LDEV size",
+      "question_description": "Size of the new LDEV (same unit the playbook uses today)",
+      "required": true,
+      "type": "integer",
+      "variable": "ldev_size",
+      "min": 1,
+      "max": 1048576,
+      "default": 20,
+      "choices": ""
+    },
+    {
+      "question_name": "LDEV pool ID",
+      "question_description": "DP pool ID on the VSP",
+      "required": true,
+      "type": "integer",
+      "variable": "ldev_pool_id",
+      "min": 0,
+      "max": 127,
+      "default": 0,
+      "choices": ""
+    },
+    {
+      "question_name": "ESXi host (FQDN)",
+      "question_description": "",
+      "required": true,
+      "type": "text",
+      "variable": "esxi_hostname",
+      "min": 0,
+      "max": 1024,
+      "default": "esxi01.example.com",
+      "choices": ""
+    },
+    {
+      "question_name": "vSphere cluster name",
+      "question_description": "",
+      "required": true,
+      "type": "text",
+      "variable": "cluster_name",
+      "min": 0,
+      "max": 1024,
+      "default": "DC1-ESXi-Cluster",
+      "choices": ""
+    },
+    {
+      "question_name": "Datastore name",
+      "question_description": "",
+      "required": true,
+      "type": "text",
+      "variable": "datastore_name",
+      "min": 0,
+      "max": 80,
+      "default": "VSP-Demo-DS",
+      "choices": ""
+    },
+    {
+      "question_name": "Datastore type",
+      "question_description": "",
+      "required": true,
+      "type": "multiplechoice",
+      "variable": "datastore_type",
+      "min": null,
+      "max": null,
+      "default": "vmfs",
+      "choices": "vmfs"
+    },
+    {
+      "question_name": "Validate vCenter certificate",
+      "question_description": "",
+      "required": true,
+      "type": "multiplechoice",
+      "variable": "vcenter_validate_certs",
+      "min": null,
+      "max": null,
+      "default": "false",
+      "choices": "false\ntrue"
+    },
+    {
+      "question_name": "Host group 1 name",
+      "question_description": "",
+      "required": true,
+      "type": "text",
+      "variable": "hostgroup_name_1",
+      "min": 0,
+      "max": 64,
+      "default": "DC1-ESXi-Cluster",
+      "choices": ""
+    },
+    {
+      "question_name": "Host group 1 port",
+      "question_description": "e.g. CL1-A",
+      "required": true,
+      "type": "text",
+      "variable": "hostgroup_port_1",
+      "min": 0,
+      "max": 16,
+      "default": "CL1-A",
+      "choices": ""
+    },
+    {
+      "question_name": "Host group 1 host mode",
+      "question_description": "",
+      "required": true,
+      "type": "multiplechoice",
+      "variable": "hostgroup_host_mode_1",
+      "min": null,
+      "max": null,
+      "default": "VMWARE_EXTENSION",
+      "choices": "VMWARE_EXTENSION\nVMWARE"
+    },
+    {
+      "question_name": "Host group 1 host mode options",
+      "question_description": "Hitachi host mode options for VMware ESXi",
+      "required": true,
+      "type": "multiselect",
+      "variable": "hostgroup_host_mode_options_1",
+      "min": null,
+      "max": null,
+      "default": "54\n63\n68\n91\n110\n114\n135",
+      "choices": "2\n12\n22\n25\n33\n39\n40\n41\n42\n43\n51\n54\n63\n68\n73\n91\n110\n114\n135"
+    },
+    {
+      "question_name": "Host group 2 name",
+      "question_description": "",
+      "required": true,
+      "type": "text",
+      "variable": "hostgroup_name_2",
+      "min": 0,
+      "max": 64,
+      "default": "DC1-ESXi-Cluster",
+      "choices": ""
+    },
+    {
+      "question_name": "Host group 2 port",
+      "question_description": "e.g. CL2-A",
+      "required": true,
+      "type": "text",
+      "variable": "hostgroup_port_2",
+      "min": 0,
+      "max": 16,
+      "default": "CL2-A",
+      "choices": ""
+    },
+    {
+      "question_name": "Host group 2 host mode",
+      "question_description": "",
+      "required": true,
+      "type": "multiplechoice",
+      "variable": "hostgroup_host_mode_2",
+      "min": null,
+      "max": null,
+      "default": "VMWARE_EXTENSION",
+      "choices": "VMWARE_EXTENSION\nVMWARE"
+    },
+    {
+      "question_name": "Host group 2 host mode options",
+      "question_description": "Hitachi host mode options for VMware ESXi",
+      "required": true,
+      "type": "multiselect",
+      "variable": "hostgroup_host_mode_options_2",
+      "min": null,
+      "max": null,
+      "default": "54\n63\n68\n91\n110\n114\n135",
+      "choices": "2\n12\n22\n25\n33\n39\n40\n41\n42\n43\n51\n54\n63\n68\n73\n91\n110\n114\n135"
+    },
+    {
+      "question_name": "Incident severity (1 high, 3 low)",
+      "question_description": "",
+      "required": true,
+      "type": "integer",
+      "variable": "sn_severity",
+      "min": 1,
+      "max": 3,
+      "default": 2,
+      "choices": ""
+    },
+    {
+      "question_name": "Incident priority (1 critical, 5 planning)",
+      "question_description": "",
+      "required": true,
+      "type": "integer",
+      "variable": "sn_priority",
+      "min": 1,
+      "max": 5,
+      "default": 2,
+      "choices": ""
+    },
+    {
+      "question_name": "Notify e-mail (must match a ServiceNow user)",
+      "question_description": "",
+      "required": true,
+      "type": "text",
+      "variable": "sn_notify_email",
+      "min": 0,
+      "max": 1024,
+      "default": "storage-team@example.com",
+      "choices": ""
+    }
+  ]
+}
