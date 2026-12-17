@@ -1,0 +1,557 @@
+{
+  "fields": {
+    "allow_simultaneous": false,
+    "ask_inventory_on_launch": false,
+    "ask_labels_on_launch": false,
+    "ask_limit_on_launch": false,
+    "ask_scm_branch_on_launch": false,
+    "ask_skip_tags_on_launch": false,
+    "ask_tags_on_launch": false,
+    "ask_variables_on_launch": true,
+    "description": "",
+    "extra_vars": "",
+    "job_tags": null,
+    "limit": null,
+    "name": "Create LDEV, Map to ESXi Server and create Datastore",
+    "scm_branch": null,
+    "skip_tags": null,
+    "survey_enabled": true,
+    "webhook_service": ""
+  },
+  "format": 1,
+  "kind": "workflow_job_template",
+  "labels": [
+    "ESXi"
+  ],
+  "nodes": [
+    {
+      "always_nodes": [],
+      "credentials": [],
+      "failure_nodes": [],
+      "fields": {
+        "all_parents_must_converge": false,
+        "diff_mode": null,
+        "extra_data": {},
+        "forks": null,
+        "identifier": "Sync GitHub",
+        "job_slice_count": null,
+        "job_tags": null,
+        "job_type": null,
+        "limit": null,
+        "scm_branch": null,
+        "skip_tags": null,
+        "timeout": null,
+        "verbosity": null
+      },
+      "id": 5,
+      "related_names": {},
+      "success_nodes": [
+        27
+      ],
+      "unified_job_template": {
+        "name": "ESXi Demo",
+        "type": "project_update"
+      }
+    },
+    {
+      "always_nodes": [],
+      "credentials": [],
+      "failure_nodes": [],
+      "fields": {
+        "all_parents_must_converge": true,
+        "diff_mode": null,
+        "extra_data": {},
+        "forks": null,
+        "identifier": "8fa07514-0fed-4d63-ab3e-5ea14154a258",
+        "job_slice_count": null,
+        "job_tags": null,
+        "job_type": null,
+        "limit": null,
+        "scm_branch": null,
+        "skip_tags": null,
+        "timeout": null,
+        "verbosity": null
+      },
+      "id": 27,
+      "related_names": {},
+      "success_nodes": [
+        29
+      ],
+      "unified_job_template": {
+        "name": "Lock Array",
+        "type": "job"
+      }
+    },
+    {
+      "always_nodes": [],
+      "credentials": [],
+      "failure_nodes": [],
+      "fields": {
+        "all_parents_must_converge": true,
+        "diff_mode": null,
+        "extra_data": {},
+        "forks": null,
+        "identifier": "475d8268-58a8-4b3e-9c0d-a7036cc35e30",
+        "job_slice_count": null,
+        "job_tags": null,
+        "job_type": null,
+        "limit": null,
+        "scm_branch": null,
+        "skip_tags": null,
+        "timeout": null,
+        "verbosity": null
+      },
+      "id": 29,
+      "related_names": {},
+      "success_nodes": [
+        33,
+        32
+      ],
+      "unified_job_template": {
+        "name": "Create LDEV",
+        "type": "job"
+      }
+    },
+    {
+      "always_nodes": [],
+      "credentials": [],
+      "failure_nodes": [],
+      "fields": {
+        "all_parents_must_converge": false,
+        "diff_mode": null,
+        "extra_data": {},
+        "forks": null,
+        "identifier": "55e1dfa3-05bd-420f-8ac3-df076631e48f",
+        "job_slice_count": null,
+        "job_tags": null,
+        "job_type": null,
+        "limit": null,
+        "scm_branch": null,
+        "skip_tags": null,
+        "timeout": null,
+        "verbosity": null
+      },
+      "id": 30,
+      "related_names": {},
+      "success_nodes": [
+        31
+      ],
+      "unified_job_template": {
+        "name": "Unlock Array",
+        "type": "job"
+      }
+    },
+    {
+      "always_nodes": [],
+      "credentials": [],
+      "failure_nodes": [],
+      "fields": {
+        "all_parents_must_converge": true,
+        "diff_mode": null,
+        "extra_data": {},
+        "forks": null,
+        "identifier": "0a54f444-1227-4711-bcc5-8dd85ecfd990",
+        "job_slice_count": null,
+        "job_tags": null,
+        "job_type": null,
+        "limit": null,
+        "scm_branch": null,
+        "skip_tags": null,
+        "timeout": null,
+        "verbosity": null
+      },
+      "id": 31,
+      "related_names": {},
+      "success_nodes": [
+        34
+      ],
+      "unified_job_template": {
+        "name": "Rescan Storage",
+        "type": "job"
+      }
+    },
+    {
+      "always_nodes": [
+        30
+      ],
+      "credentials": [],
+      "failure_nodes": [],
+      "fields": {
+        "all_parents_must_converge": true,
+        "diff_mode": null,
+        "extra_data": {},
+        "forks": null,
+        "identifier": "794c4e68-99cb-4f4b-a9dc-4f0b89c24364",
+        "job_slice_count": null,
+        "job_tags": null,
+        "job_type": null,
+        "limit": null,
+        "scm_branch": null,
+        "skip_tags": null,
+        "timeout": null,
+        "verbosity": null
+      },
+      "id": 32,
+      "related_names": {},
+      "success_nodes": [],
+      "unified_job_template": {
+        "name": "Attach to Fabric B",
+        "type": "job"
+      }
+    },
+    {
+      "always_nodes": [
+        30
+      ],
+      "credentials": [],
+      "failure_nodes": [],
+      "fields": {
+        "all_parents_must_converge": true,
+        "diff_mode": null,
+        "extra_data": {},
+        "forks": null,
+        "identifier": "1c25bb33-49b3-4959-ae70-abedaac014ee",
+        "job_slice_count": null,
+        "job_tags": null,
+        "job_type": null,
+        "limit": null,
+        "scm_branch": null,
+        "skip_tags": null,
+        "timeout": null,
+        "verbosity": null
+      },
+      "id": 33,
+      "related_names": {},
+      "success_nodes": [],
+      "unified_job_template": {
+        "name": "Attach to Fabric A",
+        "type": "job"
+      }
+    },
+    {
+      "always_nodes": [],
+      "credentials": [],
+      "failure_nodes": [],
+      "fields": {
+        "all_parents_must_converge": true,
+        "diff_mode": null,
+        "extra_data": {},
+        "forks": null,
+        "identifier": "a2a8ff1b-7f28-42b4-aee6-98688436ac20",
+        "job_slice_count": null,
+        "job_tags": null,
+        "job_type": null,
+        "limit": null,
+        "scm_branch": null,
+        "skip_tags": null,
+        "timeout": null,
+        "verbosity": null
+      },
+      "id": 34,
+      "related_names": {},
+      "success_nodes": [
+        36
+      ],
+      "unified_job_template": {
+        "name": "Create Datastore",
+        "type": "job"
+      }
+    },
+    {
+      "always_nodes": [],
+      "credentials": [],
+      "failure_nodes": [],
+      "fields": {
+        "all_parents_must_converge": false,
+        "diff_mode": null,
+        "extra_data": {
+          "days": 30
+        },
+        "forks": null,
+        "identifier": "d77cb37f-139b-46c9-95aa-f46fbb9dd7fd",
+        "job_slice_count": null,
+        "job_tags": null,
+        "job_type": null,
+        "limit": null,
+        "scm_branch": null,
+        "skip_tags": null,
+        "timeout": null,
+        "verbosity": null
+      },
+      "id": 35,
+      "related_names": {},
+      "success_nodes": [],
+      "unified_job_template": {
+        "name": "Cleanup Activity Stream",
+        "type": "system_job"
+      }
+    },
+    {
+      "always_nodes": [
+        35
+      ],
+      "credentials": [],
+      "failure_nodes": [],
+      "fields": {
+        "all_parents_must_converge": true,
+        "diff_mode": null,
+        "extra_data": {},
+        "forks": null,
+        "identifier": "dba1a4f3-fed8-46b2-a75e-9aebef3add42",
+        "job_slice_count": null,
+        "job_tags": null,
+        "job_type": null,
+        "limit": null,
+        "scm_branch": null,
+        "skip_tags": null,
+        "timeout": null,
+        "verbosity": null
+      },
+      "id": 36,
+      "related_names": {},
+      "success_nodes": [],
+      "unified_job_template": {
+        "name": "Create Ticket",
+        "type": "job"
+      }
+    }
+  ],
+  "related_names": {},
+  "survey_spec": {
+    "description": "Answers come from the ServiceNow change request (Record Producer variables with the same names).",
+    "name": "Provision VSP storage to ESXi",
+    "spec": [
+      {
+        "choices": "",
+        "default": 840477,
+        "max": 999999,
+        "min": 1,
+        "question_description": "",
+        "question_name": "Primary storage serial number",
+        "required": true,
+        "type": "integer",
+        "variable": "primary_storage_serial"
+      },
+      {
+        "choices": "",
+        "default": 840477,
+        "max": 999999,
+        "min": 1,
+        "question_description": "",
+        "question_name": "Storage serial number",
+        "required": true,
+        "type": "integer",
+        "variable": "storage_serial"
+      },
+      {
+        "choices": "",
+        "default": "192.168.52.23",
+        "max": 1024,
+        "min": 0,
+        "question_description": "",
+        "question_name": "Storage management address (IP or FQDN)",
+        "required": true,
+        "type": "text",
+        "variable": "storage_address"
+      },
+      {
+        "choices": "",
+        "default": 20,
+        "max": 1048576,
+        "min": 1,
+        "question_description": "Size of the new LDEV (same unit the playbook uses today)",
+        "question_name": "LDEV size",
+        "required": true,
+        "type": "integer",
+        "variable": "ldev_size"
+      },
+      {
+        "choices": "",
+        "default": 0,
+        "max": 127,
+        "min": 0,
+        "question_description": "DP pool ID on the VSP",
+        "question_name": "LDEV pool ID",
+        "required": true,
+        "type": "integer",
+        "variable": "ldev_pool_id"
+      },
+      {
+        "choices": "",
+        "default": "dc1-esxi-n1.storage.idc.coe.hv",
+        "max": 1024,
+        "min": 0,
+        "question_description": "",
+        "question_name": "ESXi host (FQDN)",
+        "required": true,
+        "type": "text",
+        "variable": "esxi_hostname"
+      },
+      {
+        "choices": "",
+        "default": "DC1-ESXi-Cluster",
+        "max": 1024,
+        "min": 0,
+        "question_description": "",
+        "question_name": "vSphere cluster name",
+        "required": true,
+        "type": "text",
+        "variable": "cluster_name"
+      },
+      {
+        "choices": "",
+        "default": "Federal-Demo",
+        "max": 80,
+        "min": 0,
+        "question_description": "",
+        "question_name": "Datastore name",
+        "required": true,
+        "type": "text",
+        "variable": "datastore_name"
+      },
+      {
+        "choices": "vmfs",
+        "default": "vmfs",
+        "max": null,
+        "min": null,
+        "question_description": "",
+        "question_name": "Datastore type",
+        "required": true,
+        "type": "multiplechoice",
+        "variable": "datastore_type"
+      },
+      {
+        "choices": "false\ntrue",
+        "default": "false",
+        "max": null,
+        "min": null,
+        "question_description": "",
+        "question_name": "Validate vCenter certificate",
+        "required": true,
+        "type": "multiplechoice",
+        "variable": "vcenter_validate_certs"
+      },
+      {
+        "choices": "",
+        "default": "DC1-ESXi-Cluster",
+        "max": 64,
+        "min": 0,
+        "question_description": "",
+        "question_name": "Host group 1 name",
+        "required": true,
+        "type": "text",
+        "variable": "hostgroup_name_1"
+      },
+      {
+        "choices": "",
+        "default": "CL1-A",
+        "max": 16,
+        "min": 0,
+        "question_description": "e.g. CL1-A",
+        "question_name": "Host group 1 port",
+        "required": true,
+        "type": "text",
+        "variable": "hostgroup_port_1"
+      },
+      {
+        "choices": "VMWARE_EXTENSION\nVMWARE",
+        "default": "VMWARE_EXTENSION",
+        "max": null,
+        "min": null,
+        "question_description": "",
+        "question_name": "Host group 1 host mode",
+        "required": true,
+        "type": "multiplechoice",
+        "variable": "hostgroup_host_mode_1"
+      },
+      {
+        "choices": "2\n12\n22\n25\n33\n39\n40\n41\n42\n43\n51\n54\n63\n68\n73\n91\n110\n114\n135",
+        "default": "54\n63\n68\n91\n110\n114\n135",
+        "max": null,
+        "min": null,
+        "question_description": "Hitachi host mode options for VMware ESXi",
+        "question_name": "Host group 1 host mode options",
+        "required": true,
+        "type": "multiselect",
+        "variable": "hostgroup_host_mode_options_1"
+      },
+      {
+        "choices": "",
+        "default": "DC1-ESXi-Cluster",
+        "max": 64,
+        "min": 0,
+        "question_description": "",
+        "question_name": "Host group 2 name",
+        "required": true,
+        "type": "text",
+        "variable": "hostgroup_name_2"
+      },
+      {
+        "choices": "",
+        "default": "CL2-A",
+        "max": 16,
+        "min": 0,
+        "question_description": "e.g. CL2-A",
+        "question_name": "Host group 2 port",
+        "required": true,
+        "type": "text",
+        "variable": "hostgroup_port_2"
+      },
+      {
+        "choices": "VMWARE_EXTENSION\nVMWARE",
+        "default": "VMWARE_EXTENSION",
+        "max": null,
+        "min": null,
+        "question_description": "",
+        "question_name": "Host group 2 host mode",
+        "required": true,
+        "type": "multiplechoice",
+        "variable": "hostgroup_host_mode_2"
+      },
+      {
+        "choices": "2\n12\n22\n25\n33\n39\n40\n41\n42\n43\n51\n54\n63\n68\n73\n91\n110\n114\n135",
+        "default": "54\n63\n68\n91\n110\n114\n135",
+        "max": null,
+        "min": null,
+        "question_description": "Hitachi host mode options for VMware ESXi",
+        "question_name": "Host group 2 host mode options",
+        "required": true,
+        "type": "multiselect",
+        "variable": "hostgroup_host_mode_options_2"
+      },
+      {
+        "choices": "",
+        "default": 2,
+        "max": 3,
+        "min": 1,
+        "question_description": "",
+        "question_name": "Incident severity (1 high, 3 low)",
+        "required": true,
+        "type": "integer",
+        "variable": "sn_severity"
+      },
+      {
+        "choices": "",
+        "default": 2,
+        "max": 5,
+        "min": 1,
+        "question_description": "",
+        "question_name": "Incident priority (1 critical, 5 planning)",
+        "required": true,
+        "type": "integer",
+        "variable": "sn_priority"
+      },
+      {
+        "choices": "",
+        "default": "vinod.subramaniam@hitachivantara.com",
+        "max": 1024,
+        "min": 0,
+        "question_description": "",
+        "question_name": "Notify e-mail (must match a ServiceNow user)",
+        "required": true,
+        "type": "text",
+        "variable": "sn_notify_email"
+      }
+    ]
+  }
+}

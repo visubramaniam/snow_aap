@@ -1,0 +1,17 @@
+{
+  "api_prefix": "/api/controller/v2/",
+  "exported_at": "2026-12-17T22:29:17+00:00",
+  "files": [
+    "job_templates/Attach_to_Fabric_A.json",
+    "job_templates/Attach_to_Fabric_B.json",
+    "job_templates/Create_Datastore.json",
+    "job_templates/Create_LDEV.json",
+    "job_templates/Create_Ticket.json",
+    "job_templates/Lock_Array.json",
+    "job_templates/Rescan_Storage.json",
+    "job_templates/Unlock_Array.json",
+    "workflow_job_templates/Create_LDEV_Map_to_ESXi_Server_and_create_Datastore.json"
+  ],
+  "format": 1,
+  "source": "https://aap.storage.idc.coe.hv"
+}
